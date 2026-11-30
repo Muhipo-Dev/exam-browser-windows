@@ -1,6 +1,6 @@
 # Exambro-Muhipo (Secure Examination Browser)
 ### Khusus SMA Muhammadiyah 1 Ponorogo (Muhipo)
-**Versi: v2.0.0** | **Platform: Windows 10/11 (64-bit)** | **Teknologi: .NET 8 WPF & Edge WebView2**
+**Versi: v2.0.0** | **Platform: Windows 7 SP1 / 8 / 8.1 / 10 / 11 (64-bit)** | **Teknologi: .NET 8 WPF, Edge WebView2 & Dual-Engine Fallback**
 
 **Exambro-Muhipo** adalah aplikasi desktop Windows (*Secure Exam Browser / Lockdown Browser*) resmi untuk **SMA Muhammadiyah 1 Ponorogo**. Aplikasi ini dirancang dari nol (*clean room architecture*) menggunakan bahasa pemrograman **C#**, **.NET 8 LTS**, **WPF**, dan browser engine **Microsoft Edge WebView2**.
 
@@ -80,10 +80,15 @@ Untuk kemudahan operasional pengawas dan proktor ruang ujian, berikut adalah rin
 
 ## 💻 Persyaratan Sistem
 
-* **Sistem Operasi**: Windows 10 (64-bit) atau Windows 11 (64-bit)
-* **Arsitektur**: x64 Native
+* **Sistem Operasi**: 
+  * Windows 7 SP1 (64-bit) (dengan patch KB4474419 / SHA-2 code signing update & Internet Explorer 11)
+  * Windows 8 / 8.1 (64-bit)
+  * Windows 10 (64-bit) & Windows 11 (64-bit)
+* **Arsitektur**: x64 Native (64-bit)
 * **Framework**: .NET 8 Runtime (Desktop Runtime)
-* **Browser Engine**: Microsoft Edge WebView2 Evergreen Runtime
+* **Browser Engine**: 
+  * Microsoft Edge WebView2 Evergreen Runtime / Microsoft Edge Chromium (Rekomendasi Utama)
+  * Native Fallback: Windows WebBrowser Control (MSHTML IE11 Emulation) dengan dukungan TLS 1.2/1.3 untuk lingkungan Windows 7 tanpa WebView2
 * **Jaringan**: Terhubung ke jaringan LAN / Wi-Fi Intranet sekolah atau Internet
 
 ---

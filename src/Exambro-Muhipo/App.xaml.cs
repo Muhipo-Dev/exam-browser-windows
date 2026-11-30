@@ -41,7 +41,18 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        // 0. Daftarkan AppUserModelID unik agar Taskbar Windows 10/11 langsung menampilkan icon SMA Muhipo terbaru
+        // 0. Aktifkan protokol TLS modern (TLS 1.2 & TLS 1.3) untuk kompatibilitas Windows 7 SP1 ke atas
+        try
+        {
+            System.Net.ServicePointManager.SecurityProtocol |=
+                System.Net.SecurityProtocolType.Tls12 | (System.Net.SecurityProtocolType)12288; // 12288 = Tls13 enum value
+        }
+        catch
+        {
+            // Ignored on legacy runtime
+        }
+
+        // 0b. Daftarkan AppUserModelID unik agar Taskbar Windows 10/11 langsung menampilkan icon SMA Muhipo terbaru
         try
         {
             SetCurrentProcessExplicitAppUserModelID("SMA.Muhipo.Exambro.CBT");
