@@ -42,7 +42,12 @@ Aplikasi ini memberikan lingkungan ujian yang aman (*Secure Examination Environm
    * Evaluasi ketat hostname, subdomain wildcard (misal: `*.muhipo.sch.id`), dan exact URL.
    * Pemblokiran otomatis terhadap protokol eksternal berbahaya (`mailto:`, `tel:`, `file:`, `ms-settings:`, `powershell:`, `cmd:`, `javascript:`).
 
-5. **Exit Mechanism Berbasis Otorisasi & Darurat**:
+5. **Dukungan Penuh Multimedia, Text-to-Speech (TTS), & Listening CBT**:
+   * Mendukung penuh pemutaran audio ujian listening (MP3, WAV, AAC, OGG, WebM).
+   * Mengaktifkan Chromium Web Speech API (`SpeechSynthesis` dan `SpeechRecognition`) serta Speech Dispatcher sehingga soal ujian berbasis Text-to-Speech (TTS) pada CBT-Muhipo dapat bersuara secara native dan jernih tanpa memerlukan interaksi klik tambahan (*no-user-gesture autoplay*).
+   * Pengelolaan izin otomatis untuk `autoplay` dan speech synthesis sesuai kebijakan profil ujian (`allowAudio: true`).
+
+6. **Exit Mechanism Berbasis Otorisasi & Darurat**:
    * Sesi ujian hanya dapat diakhiri dengan verifikasi password proktor/administrator.
    * Password diverifikasi menggunakan kriptografi PBKDF2 (HMAC-SHA256) dengan salt 16-byte dan perbandingan waktu konstan (*constant-time*).
    * Fitur pintu darurat offline (*offline emergency exit*) opsional jika server terputus total.

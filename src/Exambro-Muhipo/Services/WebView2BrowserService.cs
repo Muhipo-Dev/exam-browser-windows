@@ -280,6 +280,8 @@ public class WebView2BrowserService : IBrowserService
             "--no-first-run",
             "--no-default-browser-check",
             "--autoplay-policy=no-user-gesture-required",
+            "--enable-speech-dispatcher",
+            "--enable-features=WebSpeechAPI,SpeechSynthesis,AudioServiceOutOfProcess",
             "--disable-blink-features=AutomationControlled"
         });
 

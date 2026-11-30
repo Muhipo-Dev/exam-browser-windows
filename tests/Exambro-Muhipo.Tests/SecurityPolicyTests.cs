@@ -87,5 +87,13 @@ public class SecurityPolicyTests
         Assert.True(_securityService.CanGrantPermission(profile, "camera"));
         Assert.False(_securityService.CanGrantPermission(profile, "microphone"));
         Assert.False(_securityService.CanGrantPermission(profile, "geolocation"));
+
+        // Audio & Text-to-Speech (TTS) Multimedia Permissions
+        var profileWithAudio = new ExamProfile { AllowAudio = true };
+        var profileWithoutAudio = new ExamProfile { AllowAudio = false };
+        Assert.True(_securityService.CanGrantPermission(profileWithAudio, "autoplay"));
+        Assert.True(_securityService.CanGrantPermission(profileWithAudio, "speech-synthesis"));
+        Assert.False(_securityService.CanGrantPermission(profileWithoutAudio, "autoplay"));
+        Assert.False(_securityService.CanGrantPermission(profileWithoutAudio, "speech-synthesis"));
     }
 }

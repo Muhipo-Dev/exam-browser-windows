@@ -98,7 +98,11 @@ public class SecurityPolicyService : ISecurityPolicyService
             "notifications" => false, // Notifikasi desktop dilarang
             "clipboard-read" => profile.AllowClipboard && profile.AllowPaste,
             "clipboard-write" => profile.AllowClipboard && profile.AllowCopy,
-            _ => false
+            "autoplay" => profile.AllowAudio,
+            "audio-capture" => profile.AllowMicrophone,
+            _ => permissionKind.ToLowerInvariant().Contains("audio") || permissionKind.ToLowerInvariant().Contains("speech")
+                ? profile.AllowAudio
+                : false
         };
 
         if (!allowed)
