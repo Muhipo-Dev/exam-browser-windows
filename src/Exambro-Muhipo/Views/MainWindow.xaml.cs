@@ -48,31 +48,57 @@ public partial class MainWindow : Window
 
     private void OnWindowClosing(object? sender, CancelEventArgs e)
     {
-        if (DataContext is MainViewModel mainVm && mainVm.IsExamModeActive)
+        if (DataContext is MainViewModel mainVm)
         {
-            // Cegah penutupan aplikasi langsung saat ujian aktif tanpa otorisasi pengawas
-            e.Cancel = true;
-            _ = mainVm.ExamVM.OnRequestExitExamAsync();
+            if (mainVm.IsExamModeActive)
+            {
+                // Cegah penutupan aplikasi langsung saat ujian aktif tanpa otorisasi pengawas
+                e.Cancel = true;
+                _ = mainVm.ExamVM.OnRequestExitExamAsync();
+            }
+            else
+            {
+                // Saat berada di beranda/halaman lain, wajib otorisasi password keluar
+                e.Cancel = true;
+                mainVm.ExitAppCommand.Execute(null);
+            }
         }
     }
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (DataContext is MainViewModel mainVm && mainVm.IsExamModeActive)
+        if (DataContext is MainViewModel mainVm)
         {
-            // Cegah F11 mengubah mode layar secara tidak sah
-            if (e.Key == Key.F11)
+            if (mainVm.IsExamModeActive)
             {
-                e.Handled = true;
-            }
-
-            // Tangkap Esc + Alt + F4 di level WPF preview jika hook dilewati
-            if (e.Key == Key.System && e.SystemKey == Key.F4)
-            {
-                e.Handled = true;
-                if (Keyboard.IsKeyDown(Key.Escape))
+                // Cegah F11 mengubah mode layar secara tidak sah
+                if (e.Key == Key.F11)
                 {
-                    _ = mainVm.ExamVM.OnRequestExitExamAsync();
+                    e.Handled = true;
+                }
+
+                // Tangkap Ctrl + Alt + F4 di level WPF preview jika hook dilewati
+                if (e.Key == Key.System && e.SystemKey == Key.F4)
+                {
+                    e.Handled = true;
+                    if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control &&
+                        (Keyboard.Modifiers & ModifierKeys.Alt) == ModifierKeys.Alt)
+                    {
+                        _ = mainVm.ExamVM.OnRequestExitExamAsync();
+                    }
+                }
+            }
+            else
+            {
+                // Tangkap Ctrl + Alt + F4 juga di level beranda/pengaturan
+                if (e.Key == Key.System && e.SystemKey == Key.F4)
+                {
+                    if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control &&
+                        (Keyboard.Modifiers & ModifierKeys.Alt) == ModifierKeys.Alt)
+                    {
+                        e.Handled = true;
+                        mainVm.ExitAppCommand.Execute(null);
+                    }
                 }
             }
         }

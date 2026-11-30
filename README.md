@@ -1,6 +1,6 @@
 # Exambro-Muhipo (Secure Examination Browser)
 ### Khusus SMA Muhammadiyah 1 Ponorogo (Muhipo)
-**Versi: v1.3.6-beta** | **Platform: Windows 10/11 (64-bit)** | **Teknologi: .NET 8 WPF & Edge WebView2**
+**Versi: v2.0.0** | **Platform: Windows 10/11 (64-bit)** | **Teknologi: .NET 8 WPF & Edge WebView2**
 
 **Exambro-Muhipo** adalah aplikasi desktop Windows (*Secure Exam Browser / Lockdown Browser*) resmi untuk **SMA Muhammadiyah 1 Ponorogo**. Aplikasi ini dirancang dari nol (*clean room architecture*) menggunakan bahasa pemrograman **C#**, **.NET 8 LTS**, **WPF**, dan browser engine **Microsoft Edge WebView2**.
 
@@ -18,7 +18,7 @@ Aplikasi ini memberikan lingkungan ujian yang aman (*Secure Examination Environm
 
 ---
 
-## ✨ Fitur Utama & Pembaruan (v1.3.6-beta)
+## ✨ Fitur Utama & Pembaruan (v2.0.0)
 
 1. **Pengaturan Cepat & Fleksibel Alamat IP Server Ujian**:
    * Panel Administrasi memfasilitasi pengisian instan **Alamat IP / URL Server CBT** sekolah (mendukung format `http://192.168.x.x:8080`, `https://cbt.muhipo.sch.id`, dll.).
@@ -71,17 +71,16 @@ Aplikasi ini memberikan lingkungan ujian yang aman (*Secure Examination Environm
 ## 🚀 Panduan Menjalankan Aplikasi
 
 1. **Jalankan Aplikasi**: Buka berkas `Exambro-Muhipo.exe`.
-2. **Konfigurasi Server (Proktor/IT)**:
-   * Klik tombol **Administrasi** di halaman utama (atau tekan shortcut admin).
-   * Masukkan password admin (default pabrik: `admin123`).
-   * Masukkan IP/URL Server CBT Sekolah pada kolom alamat server.
+2. **Konfigurasi Server & Password (Proktor/IT)**:
+   * Klik tombol **Pengaturan** di halaman utama (atau tekan shortcut admin).
+   * Masukkan password admin (default pabrik: `Muhipo88`).
+   * Masukkan IP/URL Server CBT Sekolah pada kolom alamat server dan sesuaikan password admin/keluar jika diperlukan.
    * Klik **Simpan Pengaturan** atau **Simpan & Mulai Ujian**.
 3. **Memulai Sesi Ujian (Siswa)**:
-   * Pada Beranda, periksa status kesiapan WebView2 dan koneksi server.
-   * Klik tombol **MULAI UJIAN**. Layar akan terkunci dalam Kiosk Mode.
-4. **Mengakhiri Ujian**:
-   * Pengawas/Proktor menekan tombol **Keluar / Akhiri Ujian** di bilah atas ujian.
-   * Masukkan password admin untuk mengembalikan Windows ke kondisi normal.
+   * Pada Beranda, klik tombol **MASUK KE UJIAN**. Layar akan terkunci dalam Kiosk Mode (SEB).
+4. **Mengakhiri / Keluar Ujian**:
+   * Pengawas/Proktor menekan kombinasi tombol **Ctrl + Alt + F4** (atau tombol Keluar).
+   * Masukkan password keluar (default pabrik: `Muhipo88`) untuk menutup aplikasi dan mengembalikan Windows ke kondisi normal.
 
 ---
 
@@ -94,7 +93,7 @@ Untuk mengompilasi dan mengemas aplikasi menjadi installer mandiri:
 .\Scripts\package.ps1
 ```
 
-Installer setup siap pakai akan dihasilkan di folder `Output/Exambro-Muhipo-Setup-v1.3.6-beta.exe`.
+Installer setup siap pakai akan dihasilkan di folder `Output/Exambro-Muhipo-Setup-v2.0.0.exe`.
 
 ---
 

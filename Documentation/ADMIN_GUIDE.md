@@ -11,7 +11,7 @@ Panduan ini ditujukan bagi Administrator Sistem, Teknisi Jaringan, dan Proktor R
 2. Pada halaman utama (Home Screen), klik tombol **Administrasi**.
 3. Dialog **Autentikasi Administrator** akan muncul.
 4. Masukkan password administrator:
-   * **Password Default Pabrik**: `admin123`
+   * **Password Default Pabrik**: `Muhipo88` (dapat diganti di Pengaturan)
    * *PENTING: Segera ubah password default saat instalasi pertama kali!*
 5. Klik **Konfirmasi**. Jika password benar, aplikasi akan membuka **Panel Administrasi & Konfigurasi Ujian**.
 

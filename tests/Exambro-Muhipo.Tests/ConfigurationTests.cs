@@ -48,9 +48,9 @@ public class ConfigurationTests : IDisposable
         Assert.False(string.IsNullOrEmpty(configService.Config.ExitPasswordHash));
         Assert.False(string.IsNullOrEmpty(configService.Config.ExitPasswordSalt));
 
-        // Default verification tests (Semua otorisasi menggunakan MUHIPO23)
-        Assert.True(configService.VerifyAdminPassword("MUHIPO23"));
-        Assert.True(configService.VerifyExitPassword("MUHIPO23"));
+        // Default verification tests (Semua otorisasi menggunakan Muhipo88)
+        Assert.True(configService.VerifyAdminPassword("Muhipo88"));
+        Assert.True(configService.VerifyExitPassword("Muhipo88"));
         Assert.False(configService.VerifyAdminPassword("wrong"));
         Assert.False(configService.VerifyExitPassword("wrong"));
     }

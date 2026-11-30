@@ -70,19 +70,19 @@ public class ConfigurationService : IConfigurationService
                 Config = new AppConfiguration();
             }
 
-            // Inisialisasi password admin default jika belum ada: "MUHIPO23"
+            // Inisialisasi password admin default jika belum ada: "Muhipo88"
             if (string.IsNullOrEmpty(Config.AdminPasswordHash) || string.IsNullOrEmpty(Config.AdminPasswordSalt))
             {
-                var (salt, hash) = PasswordHasher.HashPassword("MUHIPO23");
+                var (salt, hash) = PasswordHasher.HashPassword("Muhipo88");
                 Config.AdminPasswordSalt = salt;
                 Config.AdminPasswordHash = hash;
                 SaveConfiguration();
             }
 
-            // Inisialisasi password exit default jika belum ada: "MUHIPO23"
+            // Inisialisasi password exit default jika belum ada: "Muhipo88"
             if (string.IsNullOrEmpty(Config.ExitPasswordHash) || string.IsNullOrEmpty(Config.ExitPasswordSalt))
             {
-                var (saltExit, hashExit) = PasswordHasher.HashPassword("MUHIPO23");
+                var (saltExit, hashExit) = PasswordHasher.HashPassword("Muhipo88");
                 Config.ExitPasswordSalt = saltExit;
                 Config.ExitPasswordHash = hashExit;
                 SaveConfiguration();
@@ -95,10 +95,10 @@ public class ConfigurationService : IConfigurationService
             _logger.LogError(AuditEventType.ConfigurationError, "Kesalahan saat memuat konfigurasi aplikasi.", exception: ex);
             // Fallback default
             Config = new AppConfiguration();
-            var (salt, hash) = PasswordHasher.HashPassword("MUHIPO23");
+            var (salt, hash) = PasswordHasher.HashPassword("Muhipo88");
             Config.AdminPasswordSalt = salt;
             Config.AdminPasswordHash = hash;
-            var (saltExit, hashExit) = PasswordHasher.HashPassword("MUHIPO23");
+            var (saltExit, hashExit) = PasswordHasher.HashPassword("Muhipo88");
             Config.ExitPasswordSalt = saltExit;
             Config.ExitPasswordHash = hashExit;
         }

@@ -1,10 +1,10 @@
 ; Installer/Exambro-Muhipo-Setup.iss
 ; Script Inno Setup untuk Exambro-Muhipo
 ; SMA Muhammadiyah 1 Ponorogo
-; Mendukung Windows 7 SP1, Windows 8/8.1, Windows 10, dan Windows 11 (Dual-Engine: WebView2 & Native WebBrowser)
+; Mendukung Windows 10 dan Windows 11 (Dual-Engine: WebView2 & Native WebBrowser)
 
 #define MyAppName "Exambro-Muhipo"
-#define MyAppVersion "1.3.6-beta"
+#define MyAppVersion "2.0.0"
 #define MyAppPublisher "Muhipo Dev"
 #define MyAppURL "https://muhipo.sch.id"
 #define MyAppExeName "Exambro-Muhipo.exe"
@@ -32,7 +32,7 @@ SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-MinVersion=6.1sp1
+MinVersion=10.0
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog commandline
 ChangesAssociations=yes

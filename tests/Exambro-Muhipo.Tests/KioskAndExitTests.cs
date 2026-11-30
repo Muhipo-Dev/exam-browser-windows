@@ -63,7 +63,7 @@ public class KioskAndExitTests
             () =>
             {
                 exitDialogShown = true;
-                return true; // authorized with MUHIPO23
+                return true; // authorized with Muhipo88
             });
 
         // Trigger Alt+F4 simulation

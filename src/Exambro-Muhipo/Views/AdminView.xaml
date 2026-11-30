@@ -5,7 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" 
              d:DesignHeight="680" d:DesignWidth="1050"
-             Background="#0B132B">
+             Background="#0F172A">
 
     <Grid Margin="32,16">
         <Grid.RowDefinitions>
@@ -18,7 +18,7 @@
         </Grid.RowDefinitions>
 
         <!-- 1. TOP HEADER BAR -->
-        <Grid Grid.Row="0" Margin="0,0,0,12">
+        <Grid Grid.Row="0" Margin="0,0,0,14">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -27,45 +27,45 @@
 
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button Command="{Binding BackToHomeCommand}" 
-                        Background="#1E293B" Foreground="#E2E8F0" 
-                        Padding="13,7" Margin="0,0,14,0" FontSize="12" FontWeight="Bold" 
-                        BorderBrush="#475569" BorderThickness="1" Cursor="Hand">
+                        Background="#334155" Foreground="#FFFFFF" 
+                        Padding="14,8" Margin="0,0,16,0" FontSize="12.5" FontWeight="Bold" 
+                        BorderBrush="#475569" BorderThickness="1.5" Cursor="Hand">
                     <Button.Resources>
                         <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="7"/>
+                            <Setter Property="CornerRadius" Value="8"/>
                         </Style>
                     </Button.Resources>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="⬅️ " FontSize="11"/>
+                        <TextBlock Text="⬅️ " FontSize="12"/>
                         <TextBlock Text="Kembali ke Beranda"/>
                     </StackPanel>
                 </Button>
 
-                <Border Width="36" Height="36" CornerRadius="8" Background="#1E293B" Padding="3" Margin="0,0,10,0" VerticalAlignment="Center" BorderBrush="#334155" BorderThickness="1">
+                <Border Width="40" Height="40" CornerRadius="8" Background="#1E293B" Padding="4" Margin="0,0,12,0" VerticalAlignment="Center" BorderBrush="#38BDF8" BorderThickness="1.5">
                     <Image Source="/Assets/SchoolLogo.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Border>
 
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Pengaturan Server Ujian" FontSize="17" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
-                    <TextBlock Text="SMA Muhammadiyah 1 Ponorogo • Khusus Proktor &amp; Tim IT" FontSize="11" Foreground="#94A3B8"/>
+                    <TextBlock Text="Pengaturan Aplikasi &amp; Server" FontSize="18" FontWeight="Black" Foreground="#FFFFFF"/>
+                    <TextBlock Text="SMA Muhammadiyah 1 Ponorogo • Khusus Proktor &amp; Tim IT" FontSize="11.5" FontWeight="SemiBold" Foreground="#38BDF8"/>
                 </StackPanel>
             </StackPanel>
 
             <!-- Quick Start Exam Button -->
             <Button Grid.Column="2" Command="{Binding StartExamCommand}" 
-                    Background="#10B981" Foreground="#FFFFFF" 
-                    Padding="18,8" FontSize="12.5" FontWeight="Bold" 
+                    Background="#059669" Foreground="#FFFFFF" 
+                    Padding="20,9" FontSize="13" FontWeight="Black" 
                     BorderThickness="0" Cursor="Hand" VerticalAlignment="Center">
                 <Button.Resources>
                     <Style TargetType="Border">
-                        <Setter Property="CornerRadius" Value="7"/>
+                        <Setter Property="CornerRadius" Value="8"/>
                     </Style>
                 </Button.Resources>
                 <Button.Effect>
-                    <DropShadowEffect BlurRadius="12" Color="#10B981" Opacity="0.35" ShadowDepth="2"/>
+                    <DropShadowEffect BlurRadius="14" Color="#059669" Opacity="0.45" ShadowDepth="2"/>
                 </Button.Effect>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="🚀 " FontSize="12"/>
+                    <TextBlock Text="🚀 " FontSize="13"/>
                     <TextBlock Text="Simpan &amp; Mulai Ujian"/>
                 </StackPanel>
             </Button>
@@ -84,21 +84,21 @@
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel MaxWidth="880" HorizontalAlignment="Left" Width="880">
                 <!-- CARD 1: INPUT ALAMAT IP SERVER UJIAN -->
-                <Border Background="#1E293B" CornerRadius="12" Padding="20,16" Margin="0,0,0,14" BorderBrush="#334155" BorderThickness="1">
+                <Border Background="#1E293B" CornerRadius="14" Padding="22,18" Margin="0,0,0,16" BorderBrush="#38BDF8" BorderThickness="1.5">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                            <TextBlock Text="🌐 " FontSize="16"/>
-                            <TextBlock Text="Alamat IP / URL Server Ujian" FontSize="14" FontWeight="Bold" Foreground="#38BDF8" VerticalAlignment="Center"/>
+                            <TextBlock Text="🌐 " FontSize="18"/>
+                            <TextBlock Text="Alamat IP / URL Server Ujian" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" VerticalAlignment="Center"/>
                         </StackPanel>
 
                         <TextBlock Text="Masukkan alamat IP atau tautan server ujian sekolah (contoh: http://192.168.1.200:8080/cbt atau 192.168.0.10)." 
-                                   Foreground="#94A3B8" FontSize="11.5" Margin="0,0,0,12"/>
+                                   Foreground="#CBD5E1" FontSize="12" Margin="0,0,0,14"/>
 
                         <!-- Big Server IP Input Box -->
-                        <Border Background="#0F172A" CornerRadius="8" BorderBrush="#38BDF8" BorderThickness="1.5" Padding="4" Margin="0,0,0,14">
+                        <Border Background="#0F172A" CornerRadius="8" BorderBrush="#38BDF8" BorderThickness="2" Padding="4" Margin="0,0,0,16">
                             <TextBox Text="{Binding ServerUrlInput, UpdateSourceTrigger=PropertyChanged}" 
                                      Background="Transparent" Foreground="#38BDF8" CaretBrush="#38BDF8" 
-                                     FontSize="15" FontWeight="Bold" FontFamily="Consolas" BorderThickness="0" Padding="10,6">
+                                     FontSize="16" FontWeight="Bold" FontFamily="Consolas" BorderThickness="0" Padding="12,8">
                                 <TextBox.InputBindings>
                                     <KeyBinding Key="Enter" Command="{Binding SaveServerConfigCommand}"/>
                                 </TextBox.InputBindings>
@@ -108,24 +108,27 @@
                         <!-- Action Buttons -->
                         <StackPanel Orientation="Horizontal">
                             <Button Command="{Binding SaveServerConfigCommand}" 
-                                    Background="#10B981" Foreground="#FFFFFF" 
-                                    Padding="22,9" Margin="0,0,10,0" FontSize="12" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
-                                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="7"/></Style></Button.Resources>
+                                    Background="#059669" Foreground="#FFFFFF" 
+                                    Padding="24,10" Margin="0,0,12,0" FontSize="12.5" FontWeight="Black" BorderThickness="0" Cursor="Hand">
+                                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style></Button.Resources>
                                 <Button.Effect>
-                                    <DropShadowEffect BlurRadius="10" Color="#10B981" Opacity="0.35" ShadowDepth="2"/>
+                                    <DropShadowEffect BlurRadius="12" Color="#059669" Opacity="0.45" ShadowDepth="2"/>
                                 </Button.Effect>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="💾 " FontSize="12"/>
+                                    <TextBlock Text="💾 " FontSize="13"/>
                                     <TextBlock Text="SIMPAN ALAMAT SERVER"/>
                                 </StackPanel>
                             </Button>
 
                             <Button Command="{Binding TestProfileCommand}" 
-                                    Background="#0D9488" Foreground="#FFFFFF" 
-                                    Padding="16,9" FontSize="12" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
-                                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="7"/></Style></Button.Resources>
+                                    Background="#0284C7" Foreground="#FFFFFF" 
+                                    Padding="18,10" FontSize="12.5" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style></Button.Resources>
+                                <Button.Effect>
+                                    <DropShadowEffect BlurRadius="10" Color="#0284C7" Opacity="0.35" ShadowDepth="2"/>
+                                </Button.Effect>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="🧪 " FontSize="12"/>
+                                    <TextBlock Text="🧪 " FontSize="13"/>
                                     <TextBlock Text="Uji Koneksi Server"/>
                                 </StackPanel>
                             </Button>
@@ -134,43 +137,52 @@
                 </Border>
 
                 <!-- CARD 2: GANTI PASSWORD ADMINISTRATOR & PASSWORD KELUAR -->
-                <Border Background="#1E293B" CornerRadius="12" Padding="20,16" Margin="0,0,0,14" BorderBrush="#334155" BorderThickness="1">
+                <Border Background="#1E293B" CornerRadius="14" Padding="22,18" Margin="0,0,0,16" BorderBrush="#334155" BorderThickness="1.5">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                            <TextBlock Text="🔒 " FontSize="16"/>
-                            <TextBlock Text="Keamanan &amp; Password Administrator (Pengaturan Server)" FontSize="14" FontWeight="Bold" Foreground="#38BDF8" VerticalAlignment="Center"/>
+                            <TextBlock Text="🔒 " FontSize="18"/>
+                            <TextBlock Text="Keamanan &amp; Password Administrator (Pengaturan Server)" FontSize="15" FontWeight="Bold" Foreground="#60A5FA" VerticalAlignment="Center"/>
                         </StackPanel>
 
                         <TextBlock Text="Password ini digunakan untuk membuka dan mengubah halaman Pengaturan Server." 
-                                   Foreground="#94A3B8" FontSize="11.5" Margin="0,0,0,12"/>
+                                   Foreground="#CBD5E1" FontSize="12" Margin="0,0,0,14"/>
 
-                        <UniformGrid Columns="3" Margin="0,0,0,14">
+                        <UniformGrid Columns="3" Margin="0,0,0,16">
                             <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Password Admin Saat Ini" Foreground="#CBD5E1" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding CurrentPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="#FFFFFF" Padding="8,6" FontSize="12" BorderBrush="#475569"/>
+                                <TextBlock Text="Password Admin Saat Ini" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Border Background="#0F172A" CornerRadius="6" BorderBrush="#475569" BorderThickness="1.5" Padding="2">
+                                    <TextBox Text="{Binding CurrentPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" Foreground="#FFFFFF" CaretBrush="#38BDF8" Padding="8,6" FontSize="12.5" BorderThickness="0"/>
+                                </Border>
                             </StackPanel>
 
                             <StackPanel Margin="4,0,4,0">
-                                <TextBlock Text="Password Admin Baru" Foreground="#CBD5E1" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding NewPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="#FFFFFF" Padding="8,6" FontSize="12" BorderBrush="#475569"/>
+                                <TextBlock Text="Password Admin Baru" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Border Background="#0F172A" CornerRadius="6" BorderBrush="#475569" BorderThickness="1.5" Padding="2">
+                                    <TextBox Text="{Binding NewPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" Foreground="#FFFFFF" CaretBrush="#38BDF8" Padding="8,6" FontSize="12.5" BorderThickness="0"/>
+                                </Border>
                             </StackPanel>
 
                             <StackPanel Margin="8,0,0,0">
-                                <TextBlock Text="Konfirmasi Password Admin Baru" Foreground="#CBD5E1" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding ConfirmPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="#FFFFFF" Padding="8,6" FontSize="12" BorderBrush="#475569">
-                                    <TextBox.InputBindings>
-                                        <KeyBinding Key="Enter" Command="{Binding ChangePasswordCommand}"/>
-                                    </TextBox.InputBindings>
-                                </TextBox>
+                                <TextBlock Text="Konfirmasi Password Admin Baru" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Border Background="#0F172A" CornerRadius="6" BorderBrush="#475569" BorderThickness="1.5" Padding="2">
+                                    <TextBox Text="{Binding ConfirmPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" Foreground="#FFFFFF" CaretBrush="#38BDF8" Padding="8,6" FontSize="12.5" BorderThickness="0">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding ChangePasswordCommand}"/>
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                </Border>
                             </StackPanel>
                         </UniformGrid>
 
                         <Button Command="{Binding ChangePasswordCommand}" 
                                 Background="#2563EB" Foreground="#FFFFFF" 
-                                Padding="16,8" HorizontalAlignment="Left" FontSize="12" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
-                            <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="6"/></Style></Button.Resources>
+                                Padding="18,9" HorizontalAlignment="Left" FontSize="12.5" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                            <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="7"/></Style></Button.Resources>
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="10" Color="#2563EB" Opacity="0.4" ShadowDepth="2"/>
+                            </Button.Effect>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🔑 " FontSize="12"/>
+                                <TextBlock Text="🔑 " FontSize="13"/>
                                 <TextBlock Text="Perbarui Password Pengaturan Server"/>
                             </StackPanel>
                         </Button>
@@ -178,43 +190,52 @@
                 </Border>
 
                 <!-- CARD 3: GANTI PASSWORD KELUAR APLIKASI -->
-                <Border Background="#1E293B" CornerRadius="12" Padding="20,16" BorderBrush="#334155" BorderThickness="1">
+                <Border Background="#1E293B" CornerRadius="14" Padding="22,18" Margin="0,0,0,16" BorderBrush="#F59E0B" BorderThickness="1.5">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                            <TextBlock Text="🛡️ " FontSize="16"/>
-                            <TextBlock Text="Keamanan &amp; Password Keluar Aplikasi" FontSize="14" FontWeight="Bold" Foreground="#F59E0B" VerticalAlignment="Center"/>
+                            <TextBlock Text="🛡️ " FontSize="18"/>
+                            <TextBlock Text="Keamanan &amp; Password Keluar Aplikasi" FontSize="15" FontWeight="Bold" Foreground="#FBBF24" VerticalAlignment="Center"/>
                         </StackPanel>
 
                         <TextBlock Text="Password ini digunakan pengawas/proktor saat menutup atau keluar dari aplikasi." 
-                                   Foreground="#94A3B8" FontSize="11.5" Margin="0,0,0,12"/>
+                                   Foreground="#CBD5E1" FontSize="12" Margin="0,0,0,14"/>
 
-                        <UniformGrid Columns="3" Margin="0,0,0,14">
+                        <UniformGrid Columns="3" Margin="0,0,0,16">
                             <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Password Keluar Saat Ini" Foreground="#CBD5E1" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding CurrentExitPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="#FFFFFF" Padding="8,6" FontSize="12" BorderBrush="#475569"/>
+                                <TextBlock Text="Password Keluar Saat Ini" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Border Background="#0F172A" CornerRadius="6" BorderBrush="#475569" BorderThickness="1.5" Padding="2">
+                                    <TextBox Text="{Binding CurrentExitPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" Foreground="#FFFFFF" CaretBrush="#FBBF24" Padding="8,6" FontSize="12.5" BorderThickness="0"/>
+                                </Border>
                             </StackPanel>
 
                             <StackPanel Margin="4,0,4,0">
-                                <TextBlock Text="Password Keluar Baru" Foreground="#CBD5E1" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding NewExitPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="#FFFFFF" Padding="8,6" FontSize="12" BorderBrush="#475569"/>
+                                <TextBlock Text="Password Keluar Baru" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Border Background="#0F172A" CornerRadius="6" BorderBrush="#475569" BorderThickness="1.5" Padding="2">
+                                    <TextBox Text="{Binding NewExitPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" Foreground="#FFFFFF" CaretBrush="#FBBF24" Padding="8,6" FontSize="12.5" BorderThickness="0"/>
+                                </Border>
                             </StackPanel>
 
                             <StackPanel Margin="8,0,0,0">
-                                <TextBlock Text="Konfirmasi Password Keluar Baru" Foreground="#CBD5E1" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                <TextBox Text="{Binding ConfirmExitPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="#FFFFFF" Padding="8,6" FontSize="12" BorderBrush="#475569">
-                                    <TextBox.InputBindings>
-                                        <KeyBinding Key="Enter" Command="{Binding ChangeExitPasswordCommand}"/>
-                                    </TextBox.InputBindings>
-                                </TextBox>
+                                <TextBlock Text="Konfirmasi Password Keluar Baru" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Border Background="#0F172A" CornerRadius="6" BorderBrush="#475569" BorderThickness="1.5" Padding="2">
+                                    <TextBox Text="{Binding ConfirmExitPasswordInput, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" Foreground="#FFFFFF" CaretBrush="#FBBF24" Padding="8,6" FontSize="12.5" BorderThickness="0">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding ChangeExitPasswordCommand}"/>
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                </Border>
                             </StackPanel>
                         </UniformGrid>
 
                         <Button Command="{Binding ChangeExitPasswordCommand}" 
                                 Background="#D97706" Foreground="#FFFFFF" 
-                                Padding="16,8" HorizontalAlignment="Left" FontSize="12" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
-                            <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="6"/></Style></Button.Resources>
+                                Padding="18,9" HorizontalAlignment="Left" FontSize="12.5" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                            <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="7"/></Style></Button.Resources>
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="10" Color="#D97706" Opacity="0.4" ShadowDepth="2"/>
+                            </Button.Effect>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🔑 " FontSize="12"/>
+                                <TextBlock Text="🔑 " FontSize="13"/>
                                 <TextBlock Text="Perbarui Password Keluar Aplikasi"/>
                             </StackPanel>
                         </Button>
@@ -223,8 +244,8 @@
 
                 <!-- Developer Credit Footer -->
                 <TextBlock Text="Developed by Muhipo Dev" 
-                           FontSize="11" Foreground="#38BDF8" FontWeight="SemiBold" 
-                           HorizontalAlignment="Center" Margin="0,14,0,8"/>
+                           FontSize="11.5" Foreground="#38BDF8" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Margin="0,10,0,10"/>
             </StackPanel>
         </ScrollViewer>
     </Grid>

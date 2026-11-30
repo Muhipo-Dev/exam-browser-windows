@@ -17,7 +17,7 @@ public class AppConfiguration
     public string SchoolName { get; set; } = "SMA Muhammadiyah 1 Ponorogo";
 
     [JsonPropertyName("appVersion")]
-    public string AppVersion { get; set; } = "1.3.6-beta";
+    public string AppVersion { get; set; } = "2.0.0";
 
     [JsonPropertyName("activeProfileFile")]
     public string ActiveProfileFile { get; set; } = "default_profile.json";

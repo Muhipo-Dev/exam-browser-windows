@@ -211,7 +211,7 @@ public class ExamViewModel : ViewModelBase
         _isHandlingExit = true;
         try
         {
-            // Panggil dialog otorisasi keluar aplikasi (password MUHIPO23)
+            // Panggil dialog otorisasi keluar aplikasi (password Muhipo88 dapat diubah di Pengaturan)
             bool authorized = _showExitAuthorizationDialog();
             if (authorized)
             {

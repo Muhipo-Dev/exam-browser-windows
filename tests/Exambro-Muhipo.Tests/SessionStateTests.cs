@@ -61,8 +61,8 @@ public class SessionStateTests : IDisposable
         Assert.False(exitFailed);
         Assert.Equal(ExamSessionStatus.Running, _sessionService.Status);
 
-        // Otorisasi keluar dengan password benar (default exit password "MUHIPO23")
-        bool exitSuccess = await _sessionService.RequestExitSessionAsync("MUHIPO23");
+        // Otorisasi keluar dengan password benar (default exit password "Muhipo88")
+        bool exitSuccess = await _sessionService.RequestExitSessionAsync("Muhipo88");
         Assert.True(exitSuccess);
         Assert.Equal(ExamSessionStatus.Completed, _sessionService.Status);
     }

@@ -45,7 +45,7 @@
         </Border>
 
         <!-- 2. SAFE EXAM BROWSER (SEB) SIGNATURE BOTTOM TASKBAR DOCK -->
-        <Border Grid.Row="1" Background="#0A1128" BorderBrush="#1E293B" BorderThickness="0,1.5,0,0" Padding="14,0">
+        <Border Grid.Row="1" Background="#1E293B" BorderBrush="#38BDF8" BorderThickness="0,1.5,0,0" Padding="16,0">
             <Grid VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -55,30 +55,32 @@
 
                 <!-- Left: School Emblem and Identity -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="/Assets/SchoolLogo.png" Width="24" Height="24" Margin="0,0,8,0" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                    <TextBlock Text="SMA Muhammadiyah 1 Ponorogo" Foreground="#F59E0B" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
-                    <TextBlock Text="|" Foreground="#475569" Margin="8,0" VerticalAlignment="Center"/>
-                    <TextBlock Text="Secure Browser Ujian" Foreground="#94A3B8" FontWeight="SemiBold" FontSize="11.5" VerticalAlignment="Center"/>
-                    <TextBlock Text="•" Foreground="#475569" Margin="8,0" VerticalAlignment="Center"/>
-                    <TextBlock Text="Developed by Muhipo Dev" Foreground="#38BDF8" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/>
+                    <Border Width="26" Height="26" Background="#0F172A" CornerRadius="6" Padding="2" Margin="0,0,8,0" BorderBrush="#38BDF8" BorderThickness="1">
+                        <Image Source="/Assets/SchoolLogo.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                    <TextBlock Text="SMA Muhammadiyah 1 Ponorogo" Foreground="#FBBF24" FontWeight="Black" FontSize="12.5" VerticalAlignment="Center"/>
+                    <TextBlock Text="|" Foreground="#64748B" Margin="8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Secure Browser Ujian" Foreground="#F1F5F9" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="•" Foreground="#64748B" Margin="8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Developed by Muhipo Dev" Foreground="#38BDF8" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <!-- Center: Live Digital Clock & Connection Status (No Countdown/Title) -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <!-- Real-time Clock -->
-                    <Border Background="#1E293B" CornerRadius="6" Padding="10,3" Margin="0,0,10,0">
+                    <Border Background="#0F172A" CornerRadius="6" Padding="12,4" Margin="0,0,10,0" BorderBrush="#FBBF24" BorderThickness="1">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="🕒 " FontSize="11"/>
-                            <TextBlock Text="{Binding CurrentClockTime}" Foreground="#F8FAFC" FontSize="12" FontWeight="Bold" FontFamily="Consolas"/>
-                            <TextBlock Text=" WIB" Foreground="#94A3B8" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding CurrentClockTime}" Foreground="#FBBF24" FontSize="12.5" FontWeight="Bold" FontFamily="Consolas"/>
+                            <TextBlock Text=" WIB" Foreground="#CBD5E1" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Status Text -->
-                    <Border Background="#1E293B" CornerRadius="6" Padding="10,3">
+                    <Border Background="#0F172A" CornerRadius="6" Padding="12,4" BorderBrush="#38BDF8" BorderThickness="1">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="🌐 " FontSize="11"/>
-                            <TextBlock Text="{Binding BrowserStatusText}" Foreground="#38BDF8" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding BrowserStatusText}" Foreground="#38BDF8" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -86,19 +88,19 @@
                 <!-- Right: SEB Controls (Zoom, Reload, Power/Lock Exit) -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <!-- Zoom Controls -->
-                    <Border Background="#1E293B" CornerRadius="6" Margin="0,0,8,0" BorderBrush="#334155" BorderThickness="1">
+                    <Border Background="#0F172A" CornerRadius="6" Margin="0,0,10,0" BorderBrush="#475569" BorderThickness="1.5">
                         <StackPanel Orientation="Horizontal">
-                            <Button Command="{Binding ZoomOutCommand}" Content="-" Width="24" Height="26" Background="Transparent" Foreground="#CBD5E1" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
-                            <Button Command="{Binding ResetZoomCommand}" Content="{Binding ZoomPercentText}" Height="26" Padding="6,0" Background="Transparent" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
-                            <Button Command="{Binding ZoomInCommand}" Content="+" Width="24" Height="26" Background="Transparent" Foreground="#CBD5E1" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                            <Button Command="{Binding ZoomOutCommand}" Content="-" Width="26" Height="28" Background="Transparent" Foreground="#FFFFFF" FontSize="13" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                            <Button Command="{Binding ResetZoomCommand}" Content="{Binding ZoomPercentText}" Height="28" Padding="8,0" Background="Transparent" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                            <Button Command="{Binding ZoomInCommand}" Content="+" Width="26" Height="28" Background="Transparent" Foreground="#FFFFFF" FontSize="13" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Reload Button -->
                     <Button Command="{Binding ReloadCommand}" 
-                            Background="#1E293B" Foreground="#CBD5E1" 
-                            Padding="10,5" Margin="0,0,8,0" 
-                            FontSize="11" FontWeight="SemiBold" BorderBrush="#334155" BorderThickness="1" Cursor="Hand">
+                            Background="#334155" Foreground="#FFFFFF" 
+                            Padding="12,6" Margin="0,0,8,0" 
+                            FontSize="11.5" FontWeight="Bold" BorderBrush="#475569" BorderThickness="1.5" Cursor="Hand">
                         <Button.Resources>
                             <Style TargetType="Border">
                                 <Setter Property="CornerRadius" Value="6"/>
@@ -110,7 +112,7 @@
                         </StackPanel>
                     </Button>
 
-                    <!-- SEB Signature Red Exit / Power Button (Hidden as requested; use Alt+F4 to exit) -->
+                    <!-- SEB Signature Red Exit / Power Button (Hidden as requested; use Ctrl+Alt+F4 to exit) -->
                     <Button Command="{Binding ExitExamCommand}" 
                             Visibility="Collapsed"
                             Background="#DC2626" Foreground="#FFFFFF" 

@@ -173,7 +173,7 @@ public partial class App : Application
         var dlg = new AdminLoginDialog(
             ConfigService,
             "Autentikasi Administrator",
-            "Masukkan password administrator untuk membuka Pengaturan Server.",
+            "Masukkan password administrator/proktor untuk membuka Pengaturan.",
             AlarmService,
             ConfigService.VerifyAdminPassword);
 
@@ -183,8 +183,15 @@ public partial class App : Application
 
     private bool ShowExitAuthorizationDialog()
     {
-        // Keluar aplikasi tidak memerlukan password
-        return true;
+        var dlg = new AdminLoginDialog(
+            ConfigService,
+            "Otorisasi Keluar Aplikasi",
+            "Masukkan password pengawas/proktor untuk keluar dari aplikasi ujian (Ctrl+Alt+F4).",
+            AlarmService,
+            ConfigService.VerifyExitPassword);
+
+        dlg.Owner = MainWindow;
+        return dlg.ShowDialog() == true && dlg.IsAuthenticated;
     }
 
     private void CheckForCrashRecovery(Window mainWindow)

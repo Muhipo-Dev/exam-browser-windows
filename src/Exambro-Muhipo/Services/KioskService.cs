@@ -136,27 +136,29 @@ public class KioskService : IKioskService
                 return (IntPtr)1; // Blokir
             }
 
-            // 2. Alt+Tab, Alt+Esc (Kecuali jika kombinasi Esc + Alt + F4 ditekan)
-            bool isEsc = Win32Interop.IsEscPressed();
+            // 2. Alt+Tab, Alt+Esc
             if (isAlt && vk == Win32Interop.VK_TAB)
             {
                 return (IntPtr)1; // Blokir
             }
 
-            // Shortcut ESC + ALT + F4 untuk keluar dari aplikasi (dikonfirmasi otorisasi)
-            if (isAlt && vk == Win32Interop.VK_F4)
+            // Shortcut CTRL + ALT + F4 untuk keluar dari aplikasi (dikonfirmasi otorisasi password)
+            if (isAlt && isCtrl && vk == Win32Interop.VK_F4)
             {
-                if (isEsc)
+                if (wParam == (IntPtr)Win32Interop.WM_SYSKEYDOWN || wParam == (IntPtr)Win32Interop.WM_KEYDOWN)
                 {
-                    if (wParam == (IntPtr)Win32Interop.WM_SYSKEYDOWN || wParam == (IntPtr)Win32Interop.WM_KEYDOWN)
+                    Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
-                        Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
-                        {
-                            AltF4Pressed?.Invoke();
-                        }));
-                    }
+                        AltF4Pressed?.Invoke();
+                    }));
                 }
                 return (IntPtr)1; // Blokir default OS close
+            }
+
+            // Blokir Alt+F4 biasa jika ditekan tanpa Ctrl
+            if (isAlt && vk == Win32Interop.VK_F4)
+            {
+                return (IntPtr)1; // Blokir
             }
 
             if (isAlt && vk == Win32Interop.VK_ESCAPE)

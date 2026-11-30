@@ -53,7 +53,7 @@ Jalankan skrip `Scripts/package.ps1`:
 powershell -ExecutionPolicy Bypass -File "Scripts\package.ps1"
 ```
 Skrip ini memanggil Inno Setup Compiler (`ISCC.exe`) untuk mengompilasi `Installer\Exambro-Muhipo-Setup.iss`.
-* Hasil installer: `Installer\Output\Exambro-Muhipo-Setup-v1.0.0.exe`
+* Hasil installer: `Output\Exambro-Muhipo-Setup-v2.0.0.exe` (serta salinan di `Installer\Output\`)
 
 ---
 

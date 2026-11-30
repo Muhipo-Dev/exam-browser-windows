@@ -48,8 +48,26 @@ public partial class CrashRecoveryDialog : Window
 
     private void UnlockAndExit_Click(object sender, RoutedEventArgs e)
     {
-        ShouldExitToNormal = true;
-        DialogResult = true;
-        Close();
+        string pwd = AdminPasswordInput.Password;
+        if (string.IsNullOrEmpty(pwd))
+        {
+            ErrorText.Text = "Masukkan password pengawas/proktor.";
+            ErrorText.Visibility = Visibility.Visible;
+            return;
+        }
+
+        if (_configService.VerifyExitPassword(pwd) || _configService.VerifyAdminPassword(pwd))
+        {
+            ShouldExitToNormal = true;
+            DialogResult = true;
+            Close();
+        }
+        else
+        {
+            ErrorText.Text = "Password salah.";
+            ErrorText.Visibility = Visibility.Visible;
+            AdminPasswordInput.SelectAll();
+            AdminPasswordInput.Focus();
+        }
     }
 }

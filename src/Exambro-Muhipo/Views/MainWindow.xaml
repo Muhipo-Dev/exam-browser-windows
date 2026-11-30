@@ -10,7 +10,7 @@
         Height="720" Width="1100"
         MinHeight="600" MinWidth="850"
         WindowStartupLocation="CenterScreen"
-        Background="#0B132B"
+        Background="#1E293B"
         Icon="/Assets/AppIcon.ico">
 
     <Window.Resources>
@@ -43,7 +43,7 @@
         </Grid.RowDefinitions>
 
         <!-- Custom Top Bar (Only visible when NOT in Exam Mode) -->
-        <Border Grid.Row="0" x:Name="CustomTitleBar" Background="#0F172A" Height="36" BorderBrush="#1E293B" BorderThickness="0,0,0,1"
+        <Border Grid.Row="0" x:Name="CustomTitleBar" Background="#1E293B" Height="38" BorderBrush="#334155" BorderThickness="0,0,0,1.5"
                 MouseLeftButtonDown="CustomTitleBar_MouseLeftButtonDown">
             <Border.Style>
                 <Style TargetType="Border">
@@ -64,15 +64,15 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Window Title & School Brand -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                    <Image Source="/Assets/SchoolLogo.png" Width="18" Height="18" Margin="0,0,8,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                    <TextBlock Text="Exambro-Muhipo" Foreground="#F8FAFC" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
-                    <TextBlock Text="—" Foreground="#475569" Margin="6,0" VerticalAlignment="Center"/>
-                    <TextBlock Text="SMA Muhammadiyah 1 Ponorogo" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <Image Source="/Assets/SchoolLogo.png" Width="20" Height="20" Margin="0,0,8,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock Text="Exambro-Muhipo" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12.5" VerticalAlignment="Center"/>
+                    <TextBlock Text="—" Foreground="#64748B" Margin="6,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="SMA Muhammadiyah 1 Ponorogo" Foreground="#CBD5E1" FontWeight="Medium" FontSize="11.5" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <!-- Developer Credit (replaces removed window control buttons) -->
-                <TextBlock Grid.Column="2" Text="Developed by Muhipo Dev" Foreground="#38BDF8" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock Grid.Column="2" Text="Developed by Muhipo Dev" Foreground="#38BDF8" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,14,0"/>
             </Grid>
         </Border>
 

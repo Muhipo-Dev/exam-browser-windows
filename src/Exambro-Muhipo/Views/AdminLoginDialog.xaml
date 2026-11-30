@@ -10,9 +10,9 @@
         Background="Transparent"
         Icon="/Assets/AppIcon.ico">
     
-    <Border Background="#0F172A" CornerRadius="16" BorderBrush="#334155" BorderThickness="1.5">
+    <Border Background="#1E293B" CornerRadius="16" BorderBrush="#38BDF8" BorderThickness="2">
         <Border.Effect>
-            <DropShadowEffect BlurRadius="25" Color="#000000" Opacity="0.6" Direction="270" ShadowDepth="8"/>
+            <DropShadowEffect BlurRadius="30" Color="#000000" Opacity="0.65" Direction="270" ShadowDepth="10"/>
         </Border.Effect>
 
         <Grid Margin="28">
@@ -25,22 +25,22 @@
 
             <!-- Header -->
             <StackPanel Grid.Row="0" Margin="0,0,0,16">
-                <Border Width="56" Height="56" Background="#1E293B" CornerRadius="14" HorizontalAlignment="Center" Margin="0,0,0,12" BorderBrush="#3B82F6" BorderThickness="1.5" Padding="4">
+                <Border Width="60" Height="60" Background="#0F172A" CornerRadius="14" HorizontalAlignment="Center" Margin="0,0,0,12" BorderBrush="#38BDF8" BorderThickness="2" Padding="4">
                     <Image Source="/Assets/SchoolLogo.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Border>
-                <TextBlock x:Name="DialogTitleText" Text="Autentikasi Administrator" Foreground="#F8FAFC" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
-                <TextBlock x:Name="DialogSubtitleText" Text="SMA Muhammadiyah 1 Ponorogo" Foreground="#94A3B8" FontSize="12" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="DialogTitleText" Text="Autentikasi Administrator" Foreground="#FFFFFF" FontSize="19" FontWeight="Black" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="DialogSubtitleText" Text="SMA Muhammadiyah 1 Ponorogo" Foreground="#38BDF8" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0" HorizontalAlignment="Center"/>
             </StackPanel>
 
             <!-- Description -->
             <TextBlock Grid.Row="1" x:Name="DescriptionText" 
                        Text="Masukkan password administrator untuk melanjutkan tindakan ini." 
-                       Foreground="#CBD5E1" FontSize="13" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,16"/>
+                       Foreground="#E2E8F0" FontSize="13" FontWeight="Medium" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,16"/>
 
             <!-- Password Input -->
             <StackPanel Grid.Row="2" VerticalAlignment="Center">
-                <TextBlock Text="Password Administrator" Foreground="#94A3B8" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                <Border Background="#1E293B" CornerRadius="8" BorderBrush="#475569" BorderThickness="1" Padding="4">
+                <TextBlock Text="Password Administrator" Foreground="#CBD5E1" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,6"/>
+                <Border Background="#0F172A" CornerRadius="8" BorderBrush="#475569" BorderThickness="1.5" Padding="4">
                     <PasswordBox x:Name="PasswordInput" 
                                  Background="Transparent" 
                                  Foreground="#FFFFFF" 
@@ -52,7 +52,7 @@
                                  KeyDown="PasswordInput_KeyDown"/>
                 </Border>
                 <TextBlock x:Name="ErrorText" Text="Password salah. Silakan coba kembali." 
-                           Foreground="#EF4444" FontSize="12" FontWeight="SemiBold" 
+                           Foreground="#EF4444" FontSize="12" FontWeight="Bold" 
                            Visibility="Collapsed" Margin="0,8,0,0"/>
             </StackPanel>
 
@@ -64,7 +64,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0" Content="Batal" Height="40" Background="#334155" Foreground="#E2E8F0" FontWeight="SemiBold" FontSize="13" BorderThickness="0" Cursor="Hand" Click="CancelButton_Click" IsCancel="True">
+                <Button Grid.Column="0" Content="Batal" Height="42" Background="#334155" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13" BorderThickness="0" Cursor="Hand" Click="CancelButton_Click" IsCancel="True">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="8"/>
@@ -72,12 +72,15 @@
                     </Button.Resources>
                 </Button>
 
-                <Button Grid.Column="2" Content="Konfirmasi" Height="40" Background="#2563EB" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13" BorderThickness="0" Cursor="Hand" Click="ConfirmButton_Click" IsDefault="True">
+                <Button Grid.Column="2" Content="Konfirmasi" Height="42" Background="#2563EB" Foreground="#FFFFFF" FontWeight="Black" FontSize="13" BorderThickness="0" Cursor="Hand" Click="ConfirmButton_Click" IsDefault="True">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="8"/>
                         </Style>
                     </Button.Resources>
+                    <Button.Effect>
+                        <DropShadowEffect BlurRadius="12" Color="#2563EB" Opacity="0.4" ShadowDepth="2"/>
+                    </Button.Effect>
                 </Button>
             </Grid>
         </Grid>
