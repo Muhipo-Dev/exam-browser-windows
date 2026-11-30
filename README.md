@@ -58,6 +58,21 @@ Aplikasi ini memberikan lingkungan ujian yang aman (*Secure Examination Environm
 
 ---
 
+## 🔐 Informasi Kredensial & Shortcut Penting
+
+Untuk kemudahan operasional pengawas dan proktor ruang ujian, berikut adalah ringkasan kombinasi shortcut dan kredensial default sistem:
+
+| Fungsi | Kombinasi Tombol (Shortcut) | Password Default Pabrik | Keterangan |
+| :--- | :---: | :---: | :--- |
+| **Keluar / Tutup Aplikasi** | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F4</kbd> | `Muhipo88` | Membuka dialog otorisasi keluar dari Kiosk Mode / Beranda. |
+| **Buka Pengaturan Server** | Klik Tombol **Pengaturan** | `Muhipo88` | Membuka menu konfigurasi IP server CBT dan manajemen sandi. |
+| **Tutup Paksa Biasa (`Alt`+`F4`)** | <kbd>Alt</kbd> + <kbd>F4</kbd> | *Diblokir* | Diblokir penuh oleh sistem untuk mencegah siswa menutup ujian tanpa izin. |
+
+> [!IMPORTANT]
+> Password default pabrik (`Muhipo88`) dapat diubah sewaktu-waktu oleh Proktor/IT melalui menu **Pengaturan** > **Keamanan & Password**.
+
+---
+
 ## 💻 Persyaratan Sistem
 
 * **Sistem Operasi**: Windows 10 (64-bit) atau Windows 11 (64-bit)
