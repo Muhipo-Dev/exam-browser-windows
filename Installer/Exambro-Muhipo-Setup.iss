@@ -6,6 +6,7 @@
 #define MyAppName "Exambro-Muhipo"
 #define MyAppVersion "2.0.0"
 #define MyAppPublisher "Muhipo Dev"
+#define MyAppCopyright "Copyright © 2026 Muhipo Dev"
 #define MyAppURL "https://muhipo.sch.id"
 #define MyAppExeName "Exambro-Muhipo.exe"
 
@@ -15,6 +16,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} v{#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+AppCopyright={#MyAppCopyright}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
